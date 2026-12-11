@@ -50,7 +50,14 @@ TaskNotifier.exe --set-token <TOKEN>
 
 ## Configurazione
 
-L'indirizzo del server Gitea è in `TaskNotifier.Core\AppSettings.cs`, nella costante `GiteaBaseUrl`. Modificalo e ricompila se cambia. L'intervallo di controllo è nella stessa classe (`PollInterval`).
+L'indirizzo del server Gitea va in `TaskNotifier\TaskNotifier.Core\LocalConfig.cs`. Il file non è nel repository (è in `.gitignore`), quindi va creato a partire dal modello `LocalConfig.example.txt`:
+
+```powershell
+cd TaskNotifier\TaskNotifier.Core
+copy LocalConfig.example.txt LocalConfig.cs
+```
+
+Poi imposta `GiteaBaseUrl` con l'indirizzo del tuo Gitea e ricompila. L'intervallo di controllo è in `AppSettings.cs` (`PollInterval`).
 
 ## Struttura del progetto
 

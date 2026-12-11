@@ -1,0 +1,7 @@
+namespace TaskNotifier.Core;
+
+/// <summary>Configurazione locale: NON committare questo file (è in .gitignore).</summary>
+internal static class LocalConfig
+{
+    public const string GiteaBaseUrl = "http://IL-TUO-GITEA:3100/";
+}

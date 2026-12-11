@@ -3,7 +3,8 @@ namespace TaskNotifier.Core;
 public static class AppSettings
 {
     /// <summary>Base URL del tuo Gitea (modifica qui se cambia).</summary>
-    public const string GiteaBaseUrl = "http://IL-TUO-GITEA:3100/";
+    /// <summary>Base URL del tuo Gitea: si imposta in LocalConfig.cs (vedi LocalConfig.example.cs).</summary>
+    public const string GiteaBaseUrl = LocalConfig.GiteaBaseUrl;
 
     public static readonly TimeSpan PollInterval = TimeSpan.FromMinutes(10);
 

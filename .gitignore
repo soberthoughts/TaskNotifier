@@ -63,7 +63,8 @@ nunit-*.xml
 *.userosscache
 *.sln.docstates
 
-# TaskNotifier: token salvato (cifrato) e file locali con i dati
+# TaskNotifier: token salvato (cifrato), configurazione locale con l'indirizzo di Gitea, backup
 token.json
 *.token.json
+LocalConfig.cs
 *.bak
