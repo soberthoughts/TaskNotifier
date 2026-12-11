@@ -1,0 +1,317 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:TaskNotifier"
+        x:Class="TaskNotifier.MainWindow"
+        Title="Task Gitea"
+        Width="1120" Height="760"
+        MinWidth="860" MinHeight="580"
+        Background="#0E1424"
+        Foreground="#E6EAF5"
+        FontFamily="Segoe UI"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaChromeHints="NoChrome"
+        ExtendClientAreaTitleBarHeightHint="-1">
+
+  <Window.Styles>
+    <Style Selector="Border.card">
+      <Setter Property="Background" Value="#161C2E" />
+      <Setter Property="CornerRadius" Value="14" />
+      <Setter Property="Padding" Value="18" />
+    </Style>
+    <Style Selector="TextBlock.muted">
+      <Setter Property="Foreground" Value="#8A93A8" />
+    </Style>
+    <Style Selector="TextBlock.label">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Foreground" Value="#8A93A8" />
+    </Style>
+
+    <!-- Pulsanti della barra del titolo: icone piatte, rosso solo sulla chiusura -->
+    <Style Selector="Button.winbtn">
+      <Setter Property="Width" Value="46" />
+      <Setter Property="Height" Value="38" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="CornerRadius" Value="0" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.winbtn:pointerover">
+      <Setter Property="Background" Value="#1F2A48" />
+    </Style>
+    <Style Selector="Button.winbtn.close:pointerover">
+      <Setter Property="Background" Value="#E81123" />
+    </Style>
+    <Style Selector="Path.winicon">
+      <Setter Property="Width" Value="10" />
+      <Setter Property="Height" Value="10" />
+      <Setter Property="Stretch" Value="Uniform" />
+      <Setter Property="Stroke" Value="#C9D1E3" />
+      <Setter Property="StrokeThickness" Value="1" />
+      <Setter Property="IsHitTestVisible" Value="False" />
+    </Style>
+
+    <!-- Voci della barra laterale -->
+    <Style Selector="Button.nav">
+      <Setter Property="Width" Value="64" />
+      <Setter Property="Height" Value="62" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="CornerRadius" Value="12" />
+      <Setter Property="Background" Value="#121A2B" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Foreground" Value="#8A93A8" />
+    </Style>
+    <Style Selector="Button.nav:pointerover">
+      <Setter Property="Background" Value="#161C2E" />
+    </Style>
+    <Style Selector="Button.nav.active">
+      <Setter Property="Background" Value="#1F2A48" />
+      <Setter Property="Foreground" Value="#4C8DFF" />
+    </Style>
+    <Style Selector="Path.navicon">
+      <Setter Property="Stroke" Value="#8A93A8" />
+    </Style>
+    <Style Selector="Button.nav.active Path.navicon">
+      <Setter Property="Stroke" Value="#4C8DFF" />
+    </Style>
+  </Window.Styles>
+
+  <Grid RowDefinitions="38,*">
+
+    <!-- Barra del titolo: nome a sinistra, pulsanti moderni a destra -->
+    <Border x:Name="TitleBar" Grid.Row="0" Background="#0A0F1C">
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBlock Text="Task Gitea" FontSize="13" FontWeight="SemiBold" Classes="muted"
+                   Margin="16,0,0,0" VerticalAlignment="Center" />
+        <StackPanel Grid.Column="1" Orientation="Horizontal">
+          <Button x:Name="BtnMinimize" Classes="winbtn" ToolTip.Tip="Riduci">
+            <Path Classes="winicon" Stretch="None" Fill="#C9D1E3" Data="M0,4.5 H10 V5.5 H0 Z" />
+          </Button>
+          <Button x:Name="BtnMaximize" Classes="winbtn" ToolTip.Tip="Ingrandisci">
+            <Path x:Name="MaxIcon" Classes="winicon" Data="M0.5,0.5 H9.5 V9.5 H0.5 Z" />
+          </Button>
+          <Button x:Name="BtnClose" Classes="winbtn close" ToolTip.Tip="Chiudi (resta nella tray)">
+            <Path Classes="winicon" Data="M0,0 L10,10 M10,0 L0,10" />
+          </Button>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <Grid Grid.Row="1" ColumnDefinitions="76,*">
+
+    <!-- Barra laterale -->
+    <Border Grid.Column="0" Background="#0A0F1C">
+      <Grid RowDefinitions="Auto,*">
+        <Border Grid.Row="0" Width="42" Height="42" CornerRadius="12" Background="#4C8DFF"
+                Margin="0,20,0,0" HorizontalAlignment="Center" VerticalAlignment="Top">
+          <TextBlock Text="TG" FontWeight="Bold" Foreground="White"
+                     HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Border>
+
+        <StackPanel Grid.Row="1" Spacing="10" Margin="0,28,0,0" HorizontalAlignment="Center" VerticalAlignment="Top">
+          <Button x:Name="NavTasks" Classes="nav active" ToolTip.Tip="Task">
+            <StackPanel Spacing="4" HorizontalAlignment="Center">
+              <!-- Icona elenco -->
+              <Path Classes="navicon" Width="22" Height="22" Stretch="Uniform"
+                    StrokeThickness="2" StrokeLineCap="Round"
+                    HorizontalAlignment="Center"
+                    Data="M4,6 H6 M9,6 H20 M4,12 H6 M9,12 H20 M4,18 H6 M9,18 H20" />
+              <TextBlock x:Name="NavTasksLabel" Text="Task" FontSize="11" HorizontalAlignment="Center" />
+            </StackPanel>
+          </Button>
+
+          <Button x:Name="NavCharts" Classes="nav" ToolTip.Tip="Grafici">
+            <StackPanel Spacing="4" HorizontalAlignment="Center">
+              <!-- Icona grafico a barre -->
+              <Path Classes="navicon" Width="22" Height="22" Stretch="Uniform"
+                    StrokeThickness="2" StrokeLineCap="Round"
+                    HorizontalAlignment="Center"
+                    Data="M3,20 H21 M6,19 V13 M12,19 V7 M18,19 V10" />
+              <TextBlock x:Name="NavChartsLabel" Text="Grafici" FontSize="11" HorizontalAlignment="Center" />
+            </StackPanel>
+          </Button>
+
+          <Button x:Name="NavToken" Classes="nav" ToolTip.Tip="Token">
+            <StackPanel Spacing="4" HorizontalAlignment="Center">
+              <!-- Icona chiave -->
+              <Path Classes="navicon" Width="22" Height="22" Stretch="Uniform"
+                    StrokeThickness="2" StrokeLineCap="Round"
+                    HorizontalAlignment="Center"
+                    Data="M8,12 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0 M11,12 H21 M17,12 V15 M20,12 V14" />
+              <TextBlock x:Name="NavTokenLabel" Text="Token" FontSize="11" HorizontalAlignment="Center" />
+            </StackPanel>
+          </Button>
+        </StackPanel>
+
+        <!-- Tasto lingua -->
+        <Button x:Name="LangButton" Grid.Row="1" Classes="nav"
+                VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,20">
+          <StackPanel Spacing="4" HorizontalAlignment="Center">
+            <!-- Icona globo -->
+            <Path Classes="navicon" Width="22" Height="22" Stretch="Uniform"
+                  StrokeThickness="2" StrokeLineCap="Round" HorizontalAlignment="Center"
+                  Data="M12,3 A9,9 0 1,0 12.01,3 M3,12 H21 M12,3 C9,7 9,17 12,21 M12,3 C15,7 15,17 12,21" />
+            <TextBlock x:Name="LangCode" Text="IT" FontSize="11" HorizontalAlignment="Center" />
+          </StackPanel>
+        </Button>
+      </Grid>
+    </Border>
+
+    <!-- Contenuto -->
+    <Grid Grid.Column="1" RowDefinitions="Auto,*,Auto" Margin="24,20,24,12">
+
+      <!-- Intestazione -->
+      <StackPanel Grid.Row="0" Spacing="2">
+        <TextBlock x:Name="ViewTitle" Text="Task assegnati" FontSize="24" FontWeight="SemiBold" />
+        <TextBlock x:Name="SummaryText" Classes="muted" Text="In attesa del primo controllo..." />
+
+        <!-- Avviso di connessione: visibile solo quando Gitea non risponde -->
+        <Border x:Name="ConnectionBanner" IsVisible="False" Margin="0,10,0,0" Padding="14,10"
+                CornerRadius="10" Background="#33FF6B6B">
+          <TextBlock x:Name="ConnectionText" Foreground="#FF9B9B" FontSize="13" TextWrapping="Wrap" />
+        </Border>
+      </StackPanel>
+
+      <!-- Vista Task -->
+      <Border x:Name="TasksView" Grid.Row="1" Classes="card" Margin="0,16,0,0">
+        <Grid RowDefinitions="Auto,*">
+          <TextBlock x:Name="TasksTitle" Text="Task aperti" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,10" />
+          <Grid Grid.Row="1">
+            <ListBox x:Name="TaskList" Background="Transparent" BorderThickness="0" Padding="0">
+              <ListBox.ItemTemplate>
+                <DataTemplate>
+                  <Border Margin="0,4" Padding="14,12" CornerRadius="10" Background="#1B2338">
+                    <Grid ColumnDefinitions="4,*">
+                      <Border Grid.Column="0" Background="#4C8DFF" CornerRadius="2" Margin="0,0,14,0" />
+                      <StackPanel Grid.Column="1" Spacing="6">
+                        <TextBlock Text="{Binding Title}" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" />
+                        <Border HorizontalAlignment="Left" Padding="8,2" CornerRadius="6" Background="#224C8DFF">
+                          <TextBlock Text="{Binding Repo}" FontSize="12" Foreground="#6FA8FF" />
+                        </Border>
+                        <!-- Tag (etichette Gitea) -->
+                        <ItemsControl ItemsSource="{Binding Labels}">
+                          <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                              <WrapPanel />
+                            </ItemsPanelTemplate>
+                          </ItemsControl.ItemsPanel>
+                          <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                              <Border Margin="0,0,6,4" Padding="8,2" CornerRadius="6" Background="{Binding Background}">
+                                <TextBlock Text="{Binding Name}" FontSize="11" Foreground="#E6EAF5" />
+                              </Border>
+                            </DataTemplate>
+                          </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Text="{Binding Url}" FontSize="11" Foreground="#8A93A8" TextTrimming="CharacterEllipsis" />
+                      </StackPanel>
+                    </Grid>
+                  </Border>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+
+            <!-- Stato vuoto -->
+            <StackPanel x:Name="EmptyPanel" IsVisible="False"
+                        HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="6">
+              <TextBlock x:Name="EmptyTitle" Text="Nessun task aperto" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" />
+              <TextBlock x:Name="EmptyText" Text="Ti avviserò quando te ne viene assegnato uno." Classes="muted" HorizontalAlignment="Center" />
+            </StackPanel>
+          </Grid>
+        </Grid>
+      </Border>
+
+      <!-- Vista Grafici -->
+      <Grid x:Name="ChartsView" Grid.Row="1" IsVisible="False" RowDefinitions="Auto,*" Margin="0,16,0,0">
+
+        <!-- Indicatori -->
+        <UniformGrid Grid.Row="0" Columns="3">
+          <Border Classes="card" Margin="0,0,12,0">
+            <StackPanel Spacing="4">
+              <TextBlock x:Name="KpiOpenLabel" Text="Aperti assegnati" Classes="label" />
+              <TextBlock x:Name="KpiOpen" Text="-" FontSize="32" FontWeight="SemiBold" />
+              <TextBlock x:Name="KpiOpenNote" Classes="muted" FontSize="12" Text="" />
+            </StackPanel>
+          </Border>
+          <Border Classes="card" Margin="0,0,12,0">
+            <StackPanel Spacing="4">
+              <TextBlock x:Name="KpiNewLabel" Text="Nuovi negli ultimi 7 giorni" Classes="label" />
+              <TextBlock x:Name="KpiNew" Text="-" FontSize="32" FontWeight="SemiBold" Foreground="#4C8DFF" />
+            </StackPanel>
+          </Border>
+          <Border Classes="card">
+            <StackPanel Spacing="4">
+              <TextBlock x:Name="KpiClosedLabel" Text="Chiusi negli ultimi 7 giorni" Classes="label" />
+              <TextBlock x:Name="KpiClosed" Text="-" FontSize="32" FontWeight="SemiBold" Foreground="#3DD68C" />
+            </StackPanel>
+          </Border>
+        </UniformGrid>
+
+        <!-- Grafici -->
+        <Grid Grid.Row="1" ColumnDefinitions="3*,2*" Margin="0,16,0,0">
+          <Border Grid.Column="0" Classes="card" Margin="0,0,12,0">
+            <Grid RowDefinitions="Auto,*">
+              <TextBlock x:Name="ChartOpenTitle" Text="Task aperti nel tempo" FontSize="14" FontWeight="SemiBold" />
+              <local:LineChart x:Name="OpenChart" Grid.Row="1" Margin="0,8,0,0" />
+            </Grid>
+          </Border>
+          <Border Grid.Column="1" Classes="card">
+            <Grid RowDefinitions="Auto,Auto,*">
+              <TextBlock x:Name="ChartDailyTitle" Text="Aperti e chiusi per giorno" FontSize="14" FontWeight="SemiBold" />
+              <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="14" Margin="0,6,0,0">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                  <Border Width="10" Height="10" CornerRadius="3" Background="#4C8DFF" VerticalAlignment="Center" />
+                  <TextBlock x:Name="LegendOpened" Text="Aperti" FontSize="12" Classes="muted" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                  <Border Width="10" Height="10" CornerRadius="3" Background="#3DD68C" VerticalAlignment="Center" />
+                  <TextBlock x:Name="LegendClosed" Text="Chiusi" FontSize="12" Classes="muted" />
+                </StackPanel>
+              </StackPanel>
+              <local:BarChart x:Name="DailyChart" Grid.Row="2" Margin="0,8,0,0" />
+            </Grid>
+          </Border>
+        </Grid>
+      </Grid>
+
+      <!-- Vista Token -->
+      <Border x:Name="TokenView" Grid.Row="1" Classes="card" Margin="0,16,0,0" IsVisible="False"
+              MaxWidth="600" HorizontalAlignment="Left" VerticalAlignment="Stretch">
+        <ScrollViewer>
+        <StackPanel Spacing="12">
+          <TextBlock x:Name="TokenTitle" Text="Token Gitea" FontSize="18" FontWeight="SemiBold" />
+          <TextBlock x:Name="TokenHint" Classes="muted" TextWrapping="Wrap" />
+          <TextBox x:Name="TokenBox" PasswordChar="•" Watermark="Incolla qui il token"
+                   Background="#1B2338" BorderThickness="0" CornerRadius="8" Padding="12,10" />
+          <Button x:Name="SaveTokenButton" Content="Salva token" HorizontalAlignment="Left"
+                  Padding="20,8" CornerRadius="8" Background="#4C8DFF" Foreground="White" />
+          <TextBlock x:Name="TokenMessage" Classes="muted" FontSize="12" TextWrapping="Wrap" />
+          <TextBlock x:Name="LangLabel" Text="Lingua" Classes="label" Margin="0,8,0,0" />
+          <ComboBox x:Name="LangCombo" Width="220" />
+
+          <!-- Tutorial: come ricavare il token da Gitea -->
+          <Border Background="#121A2B" CornerRadius="10" Padding="16,14" Margin="0,14,0,0">
+            <StackPanel Spacing="8">
+              <TextBlock x:Name="TutTitle" FontSize="14" FontWeight="SemiBold" />
+              <TextBlock x:Name="TutS1" FontSize="12" TextWrapping="Wrap" Classes="muted" />
+              <TextBlock x:Name="TutS2" FontSize="12" TextWrapping="Wrap" Classes="muted" />
+              <TextBlock x:Name="TutS3" FontSize="12" TextWrapping="Wrap" Classes="muted" />
+              <TextBlock x:Name="TutS4" FontSize="12" TextWrapping="Wrap" Classes="muted" />
+              <TextBlock x:Name="TutS5" FontSize="12" TextWrapping="Wrap" Classes="muted" />
+              <TextBlock x:Name="TutNote" FontSize="11" TextWrapping="Wrap" Classes="muted" FontStyle="Italic" />
+            </StackPanel>
+          </Border>
+        </StackPanel>
+        </ScrollViewer>
+      </Border>
+
+      <!-- Barra di stato -->
+      <TextBlock x:Name="StatusText" Grid.Row="2" Margin="0,12,0,0" FontSize="12" Classes="muted"
+                 Text="Doppio clic su un task per aprirlo in Gitea" />
+    </Grid>
+    </Grid>
+  </Grid>
+</Window>

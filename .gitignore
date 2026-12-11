@@ -55,3 +55,15 @@ CodeCoverage/
 *.VisualState.xml
 TestResult.xml
 nunit-*.xml
+
+# Visual Studio (cartella di lavoro e impostazioni personali)
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# TaskNotifier: token salvato (cifrato) e file locali con i dati
+token.json
+*.token.json
+*.bak

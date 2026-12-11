@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="TaskNotifier.Core/TaskNotifier.Core.csproj" />
+  <Project Path="TaskNotifier/TaskNotifier.csproj" />
+</Solution>

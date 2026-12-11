@@ -1,0 +1,79 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:md="https://github.com/whistyun/Markdown.Avalonia"
+        x:Class="TaskNotifier.TaskDetailWindow"
+        Title="Task"
+        Width="620" Height="640"
+        MinWidth="460" MinHeight="380"
+        Background="#0E1424"
+        Foreground="#E6EAF5"
+        FontFamily="Segoe UI"
+        WindowStartupLocation="CenterOwner">
+
+  <Window.Styles>
+    <Style Selector="Border.card">
+      <Setter Property="Background" Value="#161C2E" />
+      <Setter Property="CornerRadius" Value="14" />
+      <Setter Property="Padding" Value="18" />
+    </Style>
+    <Style Selector="TextBlock.muted">
+      <Setter Property="Foreground" Value="#8A93A8" />
+    </Style>
+  </Window.Styles>
+
+  <Grid RowDefinitions="Auto,*" Margin="22">
+
+    <!-- Intestazione: numero, titolo, link -->
+    <StackPanel Grid.Row="0" Spacing="6">
+      <TextBlock x:Name="NumberText" Foreground="#6FA8FF" FontSize="13" FontWeight="SemiBold" />
+      <TextBlock x:Name="TitleText" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap" />
+      <ItemsControl x:Name="LabelList" Margin="0,2,0,0">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <WrapPanel />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <Border Margin="0,0,6,4" Padding="8,2" CornerRadius="6" Background="{Binding Background}">
+              <TextBlock Text="{Binding Name}" FontSize="11" Foreground="#E6EAF5" />
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+      <Grid ColumnDefinitions="*,Auto" Margin="0,6,0,0">
+        <TextBlock x:Name="UrlText" Classes="muted" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center" />
+        <Button x:Name="OpenButton" Grid.Column="1" Padding="14,6" CornerRadius="8"
+                Background="#4C8DFF" Foreground="White" Margin="12,0,0,0" />
+      </Grid>
+    </StackPanel>
+
+    <!-- Commenti -->
+    <Border Grid.Row="1" Classes="card" Margin="0,16,0,0">
+      <Grid RowDefinitions="Auto,*">
+        <TextBlock x:Name="CommentsTitle" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,10" />
+        <Grid Grid.Row="1">
+          <ScrollViewer>
+            <ItemsControl x:Name="CommentList">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Border Margin="0,0,0,10" Padding="14,12" CornerRadius="10" Background="#1B2338">
+                    <StackPanel Spacing="6">
+                      <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Text="{Binding Author}" FontWeight="SemiBold" FontSize="13" />
+                        <TextBlock Grid.Column="1" Text="{Binding Date}" Foreground="#8A93A8" FontSize="11" />
+                      </Grid>
+                      <md:MarkdownScrollViewer Markdown="{Binding Body}" />
+                    </StackPanel>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+          <TextBlock x:Name="CommentsStatus" Classes="muted" TextWrapping="Wrap"
+                     HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,24,0,0" />
+        </Grid>
+      </Grid>
+    </Border>
+  </Grid>
+</Window>
