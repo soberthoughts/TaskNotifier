@@ -68,3 +68,6 @@ token.json
 *.token.json
 LocalConfig.cs
 *.bak
+
+# Build di pubblicazione locale
+publish/
